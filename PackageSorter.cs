@@ -1,12 +1,25 @@
+namespace GitHubPackageSorter;
+
+public enum PackageCategory
+{
+    STANDARD,
+    SPECIAL,
+    REJECTED
+}
+
 public static class PackageSorter
 {
-    public static string Sort(int width, int height, int length, int mass)
+    public static PackageCategory Sort(int width, int height, int length, int mass)
     {
         if (width <= 0 || height <= 0 || length <= 0)
+        {
             throw new ArgumentException("Dimensions must be positive non-zero integers.");
+        }
 
         if (mass < 0)
+        {
             throw new ArgumentException("Mass cannot be negative.");
+        }
 
         long volume = (long)width * height * length;
 
@@ -18,11 +31,15 @@ public static class PackageSorter
         bool heavy = mass >= 20;
 
         if (bulky && heavy)
-            return "REJECTED";
+        {
+            return PackageCategory.REJECTED;
+        }
 
         if (bulky || heavy)
-            return "SPECIAL";
+        {
+            return PackageCategory.SPECIAL;
+        }
 
-        return "STANDARD";
+        return PackageCategory.STANDARD;
     }
 }
